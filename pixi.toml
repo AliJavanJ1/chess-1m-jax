@@ -1,0 +1,59 @@
+[workspace]
+name = "chess-1m-jax"
+version = "0.1.0"
+description = "Sub-1M parameter JAX/Flax NNX Chess Transformer with Piece-Anchored AlphaZero Tokenization"
+channels = ["conda-forge"]
+platforms = ["linux-64", "win-64", "osx-arm64"]
+
+[dependencies]
+python = ">=3.11,<3.13"
+pip = "*"
+numpy = ">=1.26,<3.0"
+matplotlib = ">=3.8"
+pytest = ">=8.0"
+ruff = ">=0.6"
+ipykernel = ">=7.4.0,<8"
+
+[pypi-dependencies]
+jax = ">=0.4.35"
+flax = ">=0.11.0"
+optax = ">=0.2.4"
+safetensors = ">=0.4.5"
+datasets = ">=3.0.0"
+huggingface-hub = ">=0.26.0"
+python-chess = ">=1.999"
+gradio = ">=5.0.0"
+tqdm = ">=4.66.0"
+
+[feature.cuda]
+platforms = ["linux-64"]
+
+[feature.cuda.pypi-dependencies]
+jax = { version = ">=0.4.35", extras = ["cuda12"] }
+
+[environments]
+default = { solve-group = "default" }
+cuda = { features = ["cuda"], solve-group = "cuda" }
+
+[tasks]
+# Verification & Tests (run step-by-step as you implement each TODO)
+test = "pytest -v"
+test-tokenizer = "pytest -v tests/test_tokenizer.py"
+test-step1 = "pytest -v tests/test_tasks.py -k test_step1"
+test-step2 = "pytest -v tests/test_tasks.py -k test_step2"
+test-step3 = "pytest -v tests/test_tasks.py -k test_step3"
+test-step4 = "pytest -v tests/test_tasks.py -k test_step4"
+test-step5 = "pytest -v tests/test_tasks.py -k test_step5"
+test-step6 = "pytest -v tests/test_tasks.py -k test_step6"
+
+# Lint & Format
+lint = "ruff check src tests scripts app.py"
+format = "ruff format src tests scripts app.py"
+
+# Training, Evaluation, Plotting, Demo & Publishing
+train-smoke = "python -m src.train --max_train_samples 2000 --val_samples 200 --max_steps 50 --batch_size 16 --output_dir ./checkpoints/smoke"
+train = "python -m src.train --output_dir ./checkpoints/chess_1m_jax"
+eval = "python -m src.evaluate --checkpoint ./checkpoints/chess_1m_jax/best --mode both --output_json ./results/benchmarks.json"
+plot = "python scripts/plot_results.py --history ./checkpoints/chess_1m_jax/history.json --benchmarks ./results/benchmarks.json --out_dir ./assets"
+demo = "python app.py"
+publish = "python scripts/publish_hf.py --checkpoint ./checkpoints/chess_1m_jax/best"

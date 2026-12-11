@@ -1,0 +1,8 @@
+# Minimal runtime dependencies for Hugging Face Spaces (CPU)
+jax>=0.4.35
+flax>=0.11.0
+numpy>=1.26.0
+safetensors>=0.4.5
+huggingface-hub>=0.26.0
+python-chess>=1.999
+gradio>=5.0.0
